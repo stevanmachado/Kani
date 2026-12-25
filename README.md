@@ -1,0 +1,28 @@
+# KANI · ESP32-S3 N16R8
+
+Robô quadrúpede de oito servos. Interface local em http://192.168.4.1 pela rede KANI-ROBOT.
+
+## Primeira instalação da v36 por USB
+
+1. Exporte movimentos, sons e cenas. Faça uma cópia da partição em Configuração → Armazenamento. Anote os limites e sentidos dos servos. O arquivo bruto serve para recuperação técnica.
+2. Verifique a tabela de partições na mesma tela. Este projeto preserva o layout anterior com NVS em 0x9000 (20 KiB) e spiffs em 0x290000 (1408 KiB). Se os números forem diferentes, pare e planeje a migração antes de gravar. Não inicialize o LittleFS para tentar recuperar dados.
+3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v36/KANI_Calibrador_S3_v36.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
+4. Use esp32 da Espressif 3.3.0, ESP32S3 Dev Module, Flash Size 16MB, PSRAM OPI PSRAM, Partition Scheme 8M with spiffs (3MB APP/1.5MB SPIFFS) e Erase All Flash Before Sketch Upload Disabled. O arquivo local partitions.csv substitui a tabela do menu. Instale Adafruit NeoPixel 1.16.0, Adafruit_VL53L0X 1.2.5 e Adafruit BusIO 1.17.4.
+5. Apoie o robô com a alimentação dos servos desligada. Grave por USB. Abra o Monitor Serial em 115200 e pressione RST. Guarde a senha exibida em “KANI-ROBOT senha local”. É gerada no ESP e gravada em NVS. Se necessário, esqueça a rede antiga.
+6. Reconecte ao KANI-ROBOT, abra a interface e confira app0 e app1 com 2560 KiB cada. Verifique as configurações antes de alimentar os servos.
+
+## Atualizações
+
+Em Configuração → Atualização OTA · GitHub, apoie o robô e use **parar sinal**. Cadastre uma rede de 2,4 GHz com internet, salve e use **Verificar atualização**. O AP pode mudar de canal ao ingressar na rede. Se perder a conexão, reconecte e reabra a seção. Use somente aparelhos confiáveis na rede do robô. A interface local é HTTP e a senha externa fica em NVS sem criptografia. Nunca envie senhas ou tokens ao repositório.
+
+O canal estável é o padrão. Beta exige publicação própria. A consulta periódica opcional ocorre após 6 horas com o aparelho ligado e os sinais parados. A instalação exige confirmação, versão maior, leitura de bateria 2S entre 7,4 e 8,55 V e robô parado. Mantenha alimentação estável. A leitura do pack não detecta quedas rápidas no regulador. Use um ponto de acesso externo diferente da rede 192.168.4.x.
+
+A v36 consulta a API pública do GitHub por HTTPS com validação de certificado, confere modelo, tamanho e SHA-256, grava o outro slot e reinicia. O novo firmware testa início do AP, NVS e PSRAM antes de confirmar a imagem. Não há assinatura independente do GitHub. Proteja a conta com autenticação em dois fatores e restrinja quem pode escrever no repositório. A recuperação por USB continua disponível.
+
+## Publicação
+
+Duplique a pasta de firmware mais recente, renomeie a pasta e o .ino com o mesmo sufixo, atualize KANI_VERSION e os rótulos de versão. Preserve a tabela. A branch main publica no canal estável via GitHub Actions. A execução manual também oferece beta. O script build.sh gera o manifesto e o binário de aplicativo. Na branch ota, stable.txt ou beta.txt aponta para o arquivo identificado por SHA-256. Nunca publique imagens merged, NVS, LittleFS ou logs pessoais como atualização.
+
+## Desenhar
+
+Na ausência de medição exata, usa a marcha medida mais próxima em amplitude, altura e velocidade. Sem perfil, usa 4 cm por ciclo. Amarelo indica estimativa. Confira primeiro em um trajeto curto e livre. O sensor frontal não impede colisões nesse modo.
