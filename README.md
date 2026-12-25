@@ -2,11 +2,22 @@
 
 Robô quadrúpede de oito servos. Interface local em http://192.168.4.1 pela rede KANI-ROBOT.
 
-## Primeira instalação da v36 por USB
+## Atualização da v36 para a v37
+
+Com a rede externa salva e alimentação estável, apoie o KANI, use **parar sinal** e abra **Configuração → Atualização OTA · GitHub**. Selecione o canal estável. Verifique a atualização e confirme a v37. Na v36, acompanhe o download pela página. Após reiniciar, aguarde a validação no display, reconecte e recarregue a página. A leitura do divisor 2S deve estar ativa, entre 7,4 e 8,55 V. Se o teste falhar, consulte o log.
+
+### Novidades da v37
+
+- O ST7789 mostra o andamento das próximas atualizações. A primeira confirmação da v37 já aparece ao iniciar pela OTA e toca a melodia feliz se os sons estiverem ativos.
+- Após iniciar, segure BOOT por dois segundos para ver a senha do KANI-ROBOT por dez segundos ou envie ? pelo Monitor Serial. Mantenha a senha em sigilo.
+- A aproximação abaixo de 15 cm em duas leituras desperta os olhos, sem mover as patas. O repouso volta após um minuto sem atividade. Afaste a mão além de 20 cm por pelo menos 1,5 s para rearmar.
+- **Instalar automaticamente** é opcional e exclusivo do canal estável. O KANI inicia com os sinais desligados nesse modo. Consulta quando livre a partir de 20 s após ligar e depois a cada seis horas. Uma consulta manual exige confirmação da instalação. Se a alimentação ou a internet falhar, verifique o log antes de tentar novamente. Após uma tentativa automática de gravação, a mesma versão só pode ser repetida manualmente.
+
+## Primeira instalação da v37 por USB
 
 1. Exporte movimentos, sons e cenas. Faça uma cópia da partição em Configuração → Armazenamento. Anote os limites e sentidos dos servos. O arquivo bruto serve para recuperação técnica.
 2. Verifique a tabela de partições na mesma tela. Este projeto preserva o layout anterior com NVS em 0x9000 (20 KiB) e spiffs em 0x290000 (1408 KiB). Se os números forem diferentes, pare e planeje a migração antes de gravar. Não inicialize o LittleFS para tentar recuperar dados.
-3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v36/KANI_Calibrador_S3_v36.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
+3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v37/KANI_Calibrador_S3_v37.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
 4. Use esp32 da Espressif 3.3.0, ESP32S3 Dev Module, Flash Size 16MB, PSRAM OPI PSRAM, Partition Scheme 8M with spiffs (3MB APP/1.5MB SPIFFS) e Erase All Flash Before Sketch Upload Disabled. O arquivo local partitions.csv substitui a tabela do menu. Instale Adafruit NeoPixel 1.16.0, Adafruit_VL53L0X 1.2.5 e Adafruit BusIO 1.17.4.
 5. Apoie o robô com a alimentação dos servos desligada. Grave por USB. Abra o Monitor Serial em 115200 e pressione RST. Guarde a senha exibida em “KANI-ROBOT senha local”. É gerada no ESP e gravada em NVS. Se necessário, esqueça a rede antiga.
 6. Reconecte ao KANI-ROBOT, abra a interface e confira app0 e app1 com 2560 KiB cada. Verifique as configurações antes de alimentar os servos.
@@ -17,7 +28,7 @@ Em Configuração → Atualização OTA · GitHub, apoie o robô e use **parar s
 
 O canal estável é o padrão. Beta exige publicação própria. A consulta periódica opcional ocorre após 6 horas com o aparelho ligado e os sinais parados. A instalação exige confirmação, versão maior, leitura de bateria 2S entre 7,4 e 8,55 V e robô parado. Mantenha alimentação estável. A leitura do pack não detecta quedas rápidas no regulador. Use um ponto de acesso externo diferente da rede 192.168.4.x.
 
-A v36 consulta a API pública do GitHub por HTTPS com validação de certificado, confere modelo, tamanho e SHA-256, grava o outro slot e reinicia. O novo firmware testa início do AP, NVS e PSRAM antes de confirmar a imagem. Não há assinatura independente do GitHub. Proteja a conta com autenticação em dois fatores e restrinja quem pode escrever no repositório. A recuperação por USB continua disponível.
+A v37 consulta a API pública do GitHub por HTTPS com validação de certificado, confere modelo, tamanho e SHA-256, grava o outro slot e reinicia. O novo firmware testa início do AP, NVS e PSRAM antes de confirmar a imagem. Não há assinatura independente do GitHub. Proteja a conta com autenticação em dois fatores e restrinja quem pode escrever no repositório. A recuperação por USB continua disponível.
 
 ## Publicação
 
