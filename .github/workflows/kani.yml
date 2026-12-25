@@ -2,7 +2,7 @@ name: KANI OTA
 on:
   push:
     branches: [main]
-    paths: ['firmware/**.ino']
+    paths: ['firmware/**/*.ino', '.github/workflows/kani.yml', 'build.sh', 'firmware/**/partitions.csv']
   workflow_dispatch:
     inputs:
       canal:
@@ -15,6 +15,7 @@ concurrency: kani-publicacao
 jobs:
   compilar:
     if: github.ref == 'refs/heads/main'
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
