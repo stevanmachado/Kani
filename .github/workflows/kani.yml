@@ -1,0 +1,48 @@
+name: KANI OTA
+on:
+  push:
+    branches: [main]
+    paths: ['firmware/**.ino']
+  workflow_dispatch:
+    inputs:
+      canal:
+        type: choice
+        options: [stable, beta]
+        default: stable
+permissions:
+  contents: write
+concurrency: kani-publicacao
+jobs:
+  compilar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Compilar para ESP32-S3 N16R8
+        run: |
+          set -eu
+          url=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$url"
+          arduino-cli core install esp32:esp32@3.3.0 --additional-urls "$url"
+          arduino-cli lib install 'Adafruit BusIO@1.17.4'
+          arduino-cli lib install --no-deps 'Adafruit NeoPixel@1.16.0' 'Adafruit_VL53L0X@1.2.5'
+          bash build.sh
+      - name: Publicar binário e manifesto na branch ota
+        env:
+          CHANNEL: ${{ inputs.canal || 'stable' }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin ota; then
+            git fetch origin ota
+            git switch -c ota FETCH_HEAD
+          else
+            git switch --orphan ota
+          fi
+          cp "$RUNNER_TEMP"/kani/*.bin .
+          cp "$RUNNER_TEMP/kani/manifest.txt" "$CHANNEL.txt"
+          git add -- *.bin "$CHANNEL.txt"
+          git diff --cached --quiet || git commit -m "KANI $CHANNEL $GITHUB_SHA"
+          git push origin HEAD:ota
