@@ -2,7 +2,13 @@
 
 Robô quadrúpede de oito servos. Interface local em http://192.168.4.1 pela rede KANI-ROBOT.
 
-## Atualização da v36 para a v37
+## v38 · Versão no display e diagnóstico OTA
+
+Em **Configuração → Display e olhos**, use **Exibir versão no topo**. A versão aparece por padrão. A escolha fica na NVS, separada da distância e da tensão.
+
+Na v37, use **parar sinal** com o robô apoiado, consulte o canal estável em **Configuração → Atualização OTA · GitHub**, instale e recarregue a página depois da reinicialização. Os diagnósticos novos passam a valer nas gravações feitas pela v38. O log diferencia cancelamento, alimentação, erro de escrita e validação. O binário passa por blocos de 4 KiB em RAM interna antes de ser gravado.
+
+## Histórico da atualização da v36 para a v37
 
 Com a rede externa salva e alimentação estável, apoie o KANI, use **parar sinal** e abra **Configuração → Atualização OTA · GitHub**. Selecione o canal estável. Verifique a atualização e confirme a v37. Na v36, acompanhe o download pela página. Após reiniciar, aguarde a validação no display, reconecte e recarregue a página. A leitura do divisor 2S deve estar ativa, entre 7,4 e 8,55 V. Se o teste falhar, consulte o log.
 
@@ -13,11 +19,11 @@ Com a rede externa salva e alimentação estável, apoie o KANI, use **parar sin
 - A aproximação abaixo de 15 cm em duas leituras desperta os olhos, sem mover as patas. O repouso volta após um minuto sem atividade. Afaste a mão além de 20 cm por pelo menos 1,5 s para rearmar.
 - **Instalar automaticamente** é opcional e exclusivo do canal estável. O KANI inicia com os sinais desligados nesse modo. Consulta quando livre a partir de 20 s após ligar e depois a cada seis horas. Uma consulta manual exige confirmação da instalação. Se a alimentação ou a internet falhar, verifique o log antes de tentar novamente. Após uma tentativa automática de gravação, a mesma versão só pode ser repetida manualmente.
 
-## Primeira instalação da v37 por USB
+## Primeira instalação da v38 por USB
 
 1. Exporte movimentos, sons e cenas. Faça uma cópia da partição em Configuração → Armazenamento. Anote os limites e sentidos dos servos. O arquivo bruto serve para recuperação técnica.
 2. Verifique a tabela de partições na mesma tela. Este projeto preserva o layout anterior com NVS em 0x9000 (20 KiB) e spiffs em 0x290000 (1408 KiB). Se os números forem diferentes, pare e planeje a migração antes de gravar. Não inicialize o LittleFS para tentar recuperar dados.
-3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v37/KANI_Calibrador_S3_v37.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
+3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v38/KANI_Calibrador_S3_v38.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
 4. Use esp32 da Espressif 3.3.0, ESP32S3 Dev Module, Flash Size 16MB, PSRAM OPI PSRAM, Partition Scheme 8M with spiffs (3MB APP/1.5MB SPIFFS) e Erase All Flash Before Sketch Upload Disabled. O arquivo local partitions.csv substitui a tabela do menu. Instale Adafruit NeoPixel 1.16.0, Adafruit_VL53L0X 1.2.5 e Adafruit BusIO 1.17.4.
 5. Apoie o robô com a alimentação dos servos desligada. Grave por USB. Abra o Monitor Serial em 115200 e pressione RST. Guarde a senha exibida em “KANI-ROBOT senha local”. É gerada no ESP e gravada em NVS. Se necessário, esqueça a rede antiga.
 6. Reconecte ao KANI-ROBOT, abra a interface e confira app0 e app1 com 2560 KiB cada. Verifique as configurações antes de alimentar os servos.
