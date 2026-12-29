@@ -2,6 +2,22 @@
 
 Robô quadrúpede de oito servos. Interface local em http://192.168.4.1 pela rede KANI-ROBOT.
 
+## v39 · Explorador e energia 2S
+
+Com o robô apoiado e parado, use **parar sinal** e consulte o canal estável em **Configuração → Atualização OTA · GitHub**. Após a instalação e validação, recarregue a página. A tabela de partições permanece igual à v38.
+
+### Movimentos → Explorador
+
+Inicie manualmente em piso plano, com espaço para girar, longe de escadas e bordas. Mantenha a página visível e supervisione. Use **parar movimentos** para encerrar. Cada sessão dura até 60 s. O modo exige MPU calibrado e distância frontal válida. O feixe frontal não verifica o piso nem cobre as laterais.
+
+O KANI avança com comando de 60% e observa ao chegar a 30 cm. Compara três leituras de cada lado após girar cerca de 32° em relação ao rumo inicial. Se os dois lados parecerem fechados, tenta um giro maior e verifica a saída. Não dá ré. Distância quase constante por 5,5 s sugere possível bloqueio, mas não mede deslocamento. Perda de leitura, inclinação excessiva ou falta de comunicação encerram a exploração. O joystick manual continua independente da distância.
+
+### Configuração → Sensores, altura do corpo e aprendizado → Bateria 2S
+
+Com a leitura do divisor ativada, ajuste **Bateria baixa** e use **Salvar limite**. O padrão é 6,80 V para o conjunto, ajustável de 6,40 a 7,60 V. A barra acompanha a tensão no rodapé. Com os olhos dormindo, a tela atualiza menos vezes.
+
+Três médias consecutivas no limite ou abaixo dele acionam olhos cansados, aviso sonoro se habilitado e bloqueio de movimentos. Se o MPU e a postura permitirem, com os oito sinais ativos, o KANI tenta agachar por até 2,5 s antes de interrompê-los. O firmware não desliga a alimentação dos servos. Três médias pelo menos 0,30 V acima do limite liberam novos comandos, sem reiniciar o movimento anterior. Leituras ausentes ou fora de 5,00 a 8,65 V não acionam o agachamento. O alerta não acompanha as células individualmente.
+
 ## v38 · Versão no display e diagnóstico OTA
 
 Em **Configuração → Display e olhos**, use **Exibir versão no topo**. A versão aparece por padrão. A escolha fica na NVS, separada da distância e da tensão.
@@ -19,11 +35,11 @@ Com a rede externa salva e alimentação estável, apoie o KANI, use **parar sin
 - A aproximação abaixo de 15 cm em duas leituras desperta os olhos, sem mover as patas. O repouso volta após um minuto sem atividade. Afaste a mão além de 20 cm por pelo menos 1,5 s para rearmar.
 - **Instalar automaticamente** é opcional e exclusivo do canal estável. O KANI inicia com os sinais desligados nesse modo. Consulta quando livre a partir de 20 s após ligar e depois a cada seis horas. Uma consulta manual exige confirmação da instalação. Se a alimentação ou a internet falhar, verifique o log antes de tentar novamente. Após uma tentativa automática de gravação, a mesma versão só pode ser repetida manualmente.
 
-## Primeira instalação da v38 por USB
+## Primeira instalação da v39 por USB
 
 1. Exporte movimentos, sons e cenas. Faça uma cópia da partição em Configuração → Armazenamento. Anote os limites e sentidos dos servos. O arquivo bruto serve para recuperação técnica.
 2. Verifique a tabela de partições na mesma tela. Este projeto preserva o layout anterior com NVS em 0x9000 (20 KiB) e spiffs em 0x290000 (1408 KiB). Se os números forem diferentes, pare e planeje a migração antes de gravar. Não inicialize o LittleFS para tentar recuperar dados.
-3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v38/KANI_Calibrador_S3_v38.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
+3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v39/KANI_Calibrador_S3_v39.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
 4. Use esp32 da Espressif 3.3.0, ESP32S3 Dev Module, Flash Size 16MB, PSRAM OPI PSRAM, Partition Scheme 8M with spiffs (3MB APP/1.5MB SPIFFS) e Erase All Flash Before Sketch Upload Disabled. O arquivo local partitions.csv substitui a tabela do menu. Instale Adafruit NeoPixel 1.16.0, Adafruit_VL53L0X 1.2.5 e Adafruit BusIO 1.17.4.
 5. Apoie o robô com a alimentação dos servos desligada. Grave por USB. Abra o Monitor Serial em 115200 e pressione RST. Guarde a senha exibida em “KANI-ROBOT senha local”. É gerada no ESP e gravada em NVS. Se necessário, esqueça a rede antiga.
 6. Reconecte ao KANI-ROBOT, abra a interface e confira app0 e app1 com 2560 KiB cada. Verifique as configurações antes de alimentar os servos.
