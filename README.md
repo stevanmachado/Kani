@@ -2,6 +2,22 @@
 
 Robô quadrúpede de oito servos. Interface local em http://192.168.4.1 pela rede KANI-ROBOT.
 
+## v42 · Interações, postura e sensores
+
+OTA para a montagem v40 ou v41 com bateria no GPIO1, SDA13 e SCL2. Após reiniciar recarregue o painel. Teste em piso plano, com espaço livre, supervisão e o KANI apoiado.
+
+| Entrada | Um toque | Dois | Três | Segurar |
+|---|---|---|---|---|
+| Cabeça | Carinho | Feliz | Dançar 4 s | Menu 3 s |
+| Esquerda | Olhar | Patinha | Brincalhão | Inclinar 2 s |
+| Direita | Olhar | Patinha | Irritado 5 s | Inclinar 2 s |
+
+Com o KANI parado, faça os toques com intervalos menores que 400 ms. As duas laterais juntas mostram corações. Segure ambas por 3 s para dormir ou acordar. Esquerda, direita e esquerda balança o corpo. Durante um movimento, a cabeça para no primeiro toque. No menu, as laterais navegam e a cabeça confirma. Atalhos de movimento exigem sinais ativos, postura e bateria adequadas.
+
+Em Configuração → Interações, selecione uma das 17 entradas, uma expressão, um movimento e um som. As cópias ficam no LittleFS. As poses personalizadas executam uma vez, até 12 s, sem cenas ou deslocamento automático de fábrica. Salve Automática, Nenhum e Silêncio para desativar a entrada. O retorno ao apoio pode levar tempo adicional.
+
+Tchau e patinha usam o apoio configurado. A dança retorna ao apoio após 4 segundos. A reação visual frontal exige duas medições válidas de até 15 mm. Os limites da exploração continuam independentes. No Laboratório, o APDS tem limiar inicial 15, ajustável de 3 a 100, com pico de proximidade e contagem de amostras direcionais. ID 0x9E experimental.
+
 ## v41 · Gestos e Laboratório de Sensores
 
 **Antes de instalar via OTA, confirme a pinagem da v40.** O divisor da bateria vai ao GPIO1 (ADC1), SDA ao GPIO13 e SCL ao GPIO2. Se ainda usa o circuito da v39 ou anterior, desligue tudo e ajuste a montagem antes de gravar por USB com os periféricos desconectados. Nunca aplique a tensão do pacote diretamente ao GPIO. A tabela de partições permanece a mesma.
@@ -43,11 +59,11 @@ Com a rede externa salva e alimentação estável, apoie o KANI, use **parar sin
 - A aproximação abaixo de 15 cm em duas leituras desperta os olhos, sem mover as patas. O repouso volta após um minuto sem atividade. Afaste a mão além de 20 cm por pelo menos 1,5 s para rearmar.
 - **Instalar automaticamente** é opcional e exclusivo do canal estável. O KANI inicia com os sinais desligados nesse modo. Consulta quando livre a partir de 20 s após ligar e depois a cada seis horas. Uma consulta manual exige confirmação da instalação. Se a alimentação ou a internet falhar, verifique o log antes de tentar novamente. Após uma tentativa automática de gravação, a mesma versão só pode ser repetida manualmente.
 
-## Primeira instalação da v41 por USB
+## Primeira instalação da v42 por USB
 
 1. Exporte movimentos, sons e cenas. Faça uma cópia da partição em Configuração → Armazenamento. Anote os limites e sentidos dos servos. O arquivo bruto serve para recuperação técnica.
 2. Verifique a tabela de partições na mesma tela. Este projeto preserva o layout anterior com NVS em 0x9000 (20 KiB) e spiffs em 0x290000 (1408 KiB). Se os números forem diferentes, pare e planeje a migração antes de gravar. Não inicialize o LittleFS para tentar recuperar dados.
-3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v41/KANI_Calibrador_S3_v41.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
+3. Baixe o ZIP do código, extraia e abra firmware/KANI_Calibrador_S3_v42/KANI_Calibrador_S3_v42.ino no Arduino IDE. Mantenha partitions.csv na mesma pasta. É um único sketch com tabela de partições própria.
 4. Use esp32 da Espressif 3.3.0, ESP32S3 Dev Module, Flash Size 16MB, PSRAM OPI PSRAM, Partition Scheme 8M with spiffs (3MB APP/1.5MB SPIFFS) e Erase All Flash Before Sketch Upload Disabled. O arquivo local partitions.csv substitui a tabela do menu. Instale Adafruit NeoPixel 1.16.0, Adafruit_VL53L0X 1.2.5 e Adafruit BusIO 1.17.4.
 5. Apoie o robô com a alimentação dos servos desligada. Grave por USB. Abra o Monitor Serial em 115200 e pressione RST. Guarde a senha exibida em “KANI-ROBOT senha local”. É gerada no ESP e gravada em NVS. Se necessário, esqueça a rede antiga.
 6. Reconecte ao KANI-ROBOT, abra a interface e confira app0 e app1 com 2560 KiB cada. Verifique as configurações antes de alimentar os servos.
