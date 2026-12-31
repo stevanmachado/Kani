@@ -2,6 +2,14 @@
 
 Robô quadrúpede de oito servos. Interface local em http://192.168.4.1 pela rede KANI-ROBOT.
 
+## v43 · Poses personalizadas, Explorador e gestos
+
+Mantém a pinagem e as partições da v42. Recarregue o painel após a atualização. Teste em piso plano, com o robô apoiado e sob supervisão.
+
+As sequências de poses simples acionadas por toque ou gesto mantêm a última posição. A duração da expressão e do som é independente. Cópias anteriores usam velocidade de 100%. Para mudar a velocidade, salve novamente o movimento no editor e selecione-o outra vez em Interações. O toque na cabeça continua interrompendo o movimento.
+
+O Explorador tenta recuperar leituras isoladas e para se a distância permanecer inconclusiva. Segurar uma lateral aumenta a inclinação. O Laboratório mostra descartes e variações nos eixos do APDS. O suporte ao ID 0x9E continua experimental.
+
 ## v42 · Interações, postura e sensores
 
 OTA para a montagem v40 ou v41 com bateria no GPIO1, SDA13 e SCL2. Após reiniciar recarregue o painel. Teste em piso plano, com espaço livre, supervisão e o KANI apoiado.
